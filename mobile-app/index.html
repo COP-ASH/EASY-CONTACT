@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#2563eb" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <title>Easy Contact</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" href="./icon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Sticky Top Header + Status Bar -->
+    <div class="sticky-top">
+      <header class="app-header">
+        <div class="header-left">
+          <img src="./icon.svg" alt="" class="brand-icon" />
+          <div>
+            <h1 id="appTitle">Easy Contact</h1>
+            <p id="syncStatus" class="sync-status">Loading directory...</p>
+          </div>
+        </div>
+        <button id="refreshBtn" class="icon-btn" type="button" aria-label="Refresh contacts" title="Refresh contacts">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="23 4 23 10 17 10"></polyline>
+            <polyline points="1 20 1 14 7 14"></polyline>
+            <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path>
+          </svg>
+        </button>
+      </header>
+
+      <div class="sub-header-bar">
+        <span id="contactCount" class="count-pill">0 contacts</span>
+        <span id="dbUpdatedBadge" class="db-updated-pill hidden">DB Last Updated on <strong id="dbUpdatedDate"></strong></span>
+      </div>
+    </div>
+
+    <!-- Setup Notice (shown only when config.js is not configured yet) -->
+    <div id="setupBanner" class="banner hidden" role="status">
+      <strong>Preview Mode:</strong> Update <code>API_URL</code> in <code>config.js</code> to sync with your Google Sheet.
+    </div>
+
+    <!-- Main Content Views -->
+    <main class="main-content">
+      <!-- PAGE 1: Homepage & Filter -->
+      <section id="pageDirectory" class="page active" aria-labelledby="tabDirectory">
+        <form id="filterForm" class="filter-card" onsubmit="return false;">
+          <div class="filter-header">
+            <h2>Find Contact</h2>
+            <button id="resetFiltersBtn" type="button" class="text-btn">Reset</button>
+          </div>
+
+          <div class="field-group">
+            <label for="quickSearch">Search Name or Mobile</label>
+            <input id="quickSearch" type="search" placeholder="Type name or number..." autocomplete="off" />
+          </div>
+
+          <div class="field-group">
+            <label for="zoneSelect">Select Zone</label>
+            <select id="zoneSelect">
+              <option value="">All Zones</option>
+            </select>
+          </div>
+
+          <div class="field-row">
+            <div class="field-group">
+              <label for="rangeSelect">Select Range</label>
+              <select id="rangeSelect">
+                <option value="">All Ranges</option>
+              </select>
+            </div>
+
+            <div class="field-group">
+              <label for="districtSelect">Select District</label>
+              <select id="districtSelect">
+                <option value="">All Districts</option>
+              </select>
+            </div>
+          </div>
+        </form>
+
+        <div id="contactList" class="card-list" aria-live="polite">
+          <!-- Contact cards rendered dynamically -->
+        </div>
+      </section>
+
+      <!-- PAGE 2: Dial History -->
+      <section id="pageHistory" class="page" aria-labelledby="tabHistory">
+        <div class="history-header">
+          <div>
+            <h2>Dial History</h2>
+            <p id="historyCount" class="muted-text">0 recent calls</p>
+          </div>
+          <button id="clearHistoryBtn" type="button" class="danger-outline-btn">Clear History</button>
+        </div>
+
+        <div id="historyList" class="card-list" aria-live="polite">
+          <!-- Dial history items rendered dynamically -->
+        </div>
+      </section>
+    </main>
+
+    <!-- Bottom Tab Navigation -->
+    <nav class="bottom-nav" aria-label="Primary Navigation">
+      <button id="tabDirectory" class="nav-tab active" type="button" data-target="pageDirectory">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+          <circle cx="9" cy="7" r="4"></circle>
+          <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+          <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+        </svg>
+        <span>Directory</span>
+      </button>
+
+      <button id="tabHistory" class="nav-tab" type="button" data-target="pageHistory">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="10"></circle>
+          <polyline points="12 6 12 12 16 14"></polyline>
+        </svg>
+        <span>Dial History</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Shared Config & App Logic -->
+  <script src="../config.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

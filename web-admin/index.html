@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Easy Contact — Web Admin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="./style.css" />
+  <!-- SheetJS CDN for Excel (.xlsx / .xls) and CSV parsing -->
+  <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
+</head>
+
+<body>
+  <!-- Simple Login Gate -->
+  <div id="loginScreen" class="login-screen">
+    <form id="loginForm" class="login-card">
+      <div class="login-brand">
+        <div class="brand-row">
+          <div class="app-logo" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <path
+                d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+            </svg>
+          </div>
+          <span class="badge">ADMIN PORTAL</span>
+        </div>
+        <h1 id="loginTitle">Easy Contact</h1>
+        <p>Sign in to manage directory records in Google Sheets.</p>
+      </div>
+
+      <div class="field">
+        <label for="loginUsername">Username</label>
+        <div class="input-with-icon">
+          <svg class="field-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor"
+            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+            <circle cx="12" cy="7" r="4" />
+          </svg>
+          <input id="loginUsername" type="text" required autocomplete="username" placeholder="admin" />
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="loginPassword">Password</label>
+        <div class="input-with-icon">
+          <svg class="field-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor"
+            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+            <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+          </svg>
+          <input id="loginPassword" type="password" required autocomplete="current-password"
+            placeholder="Enter password" />
+        </div>
+      </div>
+
+      <p id="loginError" class="error-text hidden">Invalid username or password.</p>
+      <button type="submit" class="btn btn-primary btn-full">Sign In</button>
+    </form>
+  </div>
+
+  <!-- Admin Dashboard -->
+  <div id="dashboard" class="dashboard hidden">
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="brand-wrap">
+          <div class="app-logo" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <path
+                d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+            </svg>
+          </div>
+          <div>
+            <h1 id="adminTitle">Easy Contact Admin</h1>
+            <p class="subtitle">Google Sheets Contact Management</p>
+          </div>
+        </div>
+
+        <nav class="nav-links" aria-label="Admin Navigation">
+          <a href="#sectionSummary" class="nav-link active">Dashboard</a>
+          <a href="#sectionManage" class="nav-link">Add / Upload</a>
+          <a href="#sectionDirectory" class="nav-link">Directory</a>
+          <a href="../mobile-app/index.html" class="nav-link">Mobile App</a>
+          <a href="../index.html" class="nav-link">Home</a>
+        </nav>
+
+        <div class="topbar-actions">
+          <button id="themeToggleBtn" type="button" class="icon-toggle-btn" aria-label="Toggle dark mode"
+            title="Toggle Dark / Light Mode">
+            <svg class="icon-moon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor"
+              stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+            </svg>
+            <svg class="icon-sun hidden" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor"
+              stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="5" />
+              <line x1="12" y1="1" x2="12" y2="3" />
+              <line x1="12" y1="21" x2="12" y2="23" />
+              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
+              <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
+              <line x1="1" y1="12" x2="3" y2="12" />
+              <line x1="21" y1="12" x2="23" y2="12" />
+              <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
+              <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
+            </svg>
+          </button>
+
+          <button id="refreshBtn" type="button" class="btn btn-outline">
+            <svg class="btn-icon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor"
+              stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="23 4 23 10 17 10" />
+              <polyline points="1 20 1 14 7 14" />
+              <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15" />
+            </svg>
+            <span>Refresh Data</span>
+          </button>
+
+          <button id="logoutBtn" type="button" class="btn btn-ghost">
+            <svg class="btn-icon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor"
+              stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+              <polyline points="16 17 21 12 16 7" />
+              <line x1="21" y1="12" x2="9" y2="12" />
+            </svg>
+            <span>Logout</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+      <!-- Setup Warning (shown when config.js still has placeholder API_URL) -->
+      <div id="configWarning" class="alert alert-warning hidden">
+        <strong>Setup Required:</strong> Set your Google Apps Script Web App URL in <code>config.js</code>
+        (<code>API_URL</code>) before reading or writing data.
+      </div>
+
+      <!-- DB Last Updated Bar (Marked by Admin) -->
+      <div class="db-meta-bar">
+        <div class="db-meta-status">
+          <span class="db-meta-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/>
+            </svg>
+          </span>
+          <span class="db-meta-label">DB Last Updated on</span>
+          <strong id="dbLastUpdatedDisplay" class="db-meta-date">Not marked</strong>
+        </div>
+
+        <div class="db-meta-controls">
+          <input id="dbLastUpdatedInput" type="date" aria-label="Mark DB last updated date" />
+          <button id="markTodayBtn" type="button" class="btn btn-pill">Today</button>
+          <button id="saveDbDateBtn" type="button" class="btn btn-primary btn-sm">Mark Date</button>
+        </div>
+      </div>
+
+      <!-- Summary Metrics -->
+      <section id="sectionSummary" class="stats-grid nav-target" aria-label="Directory Summary">
+        <div class="stat-card stat-zones">
+          <div class="stat-icon stat-icon-indigo" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+              <circle cx="12" cy="10" r="3" />
+            </svg>
+          </div>
+          <span class="stat-label">Zones</span>
+          <strong id="statZones" class="stat-value">0</strong>
+        </div>
+
+        <div class="stat-card stat-ranges">
+          <div class="stat-icon stat-icon-violet" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="12 2 2 7 12 12 22 7 12 2" />
+              <polyline points="2 17 12 22 22 17" />
+              <polyline points="2 12 12 17 22 12" />
+            </svg>
+          </div>
+          <span class="stat-label">Ranges</span>
+          <strong id="statRanges" class="stat-value">0</strong>
+        </div>
+
+        <div class="stat-card stat-districts">
+          <div class="stat-icon stat-icon-emerald" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <rect x="4" y="2" width="16" height="20" rx="2" ry="2" />
+              <line x1="9" y1="22" x2="9" y2="2" />
+              <path d="M14 6h2M14 10h2M14 14h2M14 18h2" />
+            </svg>
+          </div>
+          <span class="stat-label">Districts</span>
+          <strong id="statDistricts" class="stat-value">0</strong>
+        </div>
+
+        <div class="stat-card stat-total">
+          <div class="stat-icon stat-icon-blue" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+              <circle cx="9" cy="7" r="4" />
+              <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+              <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+            </svg>
+          </div>
+          <span class="stat-label">Total Contacts</span>
+          <strong id="statTotal" class="stat-value">0</strong>
+        </div>
+      </section>
+
+      <!-- Two-Column Operations: CRUD Form + Excel Bulk Upload -->
+      <section id="sectionManage" class="panels-grid nav-target">
+        <!-- Insert / Update Contact Form -->
+        <div class="panel">
+          <div class="panel-header">
+            <div class="panel-title-wrap">
+              <h2 id="formHeading">Add New Contact</h2>
+              <p class="panel-sub">Create or edit directory entries directly in Google Sheets.</p>
+            </div>
+            <span id="editingBadge" class="editing-badge hidden">Editing ID: <strong
+                id="editingIdLabel"></strong></span>
+          </div>
+
+          <form id="contactForm" class="crud-form">
+            <input id="contactId" type="hidden" />
+
+            <div class="form-row">
+              <div class="field">
+                <label for="inputZone">Zone</label>
+                <div class="input-with-icon">
+                  <svg class="field-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor"
+                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                    <circle cx="12" cy="10" r="3" />
+                  </svg>
+                  <select id="inputZone" required>
+                    <option value="">Select Zone</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="inputRange">Range</label>
+                <div class="input-with-icon">
+                  <svg class="field-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor"
+                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polygon points="12 2 2 7 12 12 22 7 12 2" />
+                    <polyline points="2 17 12 22 22 17" />
+                    <polyline points="2 12 12 17 22 12" />
+                  </svg>
+                  <select id="inputRange">
+                    <option value="">Select Range</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="field">
+                <label for="inputDistrict">District</label>
+                <div class="input-with-icon">
+                  <svg class="field-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor"
+                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="4" y="2" width="16" height="20" rx="2" ry="2" />
+                    <line x1="9" y1="22" x2="9" y2="2" />
+                  </svg>
+                  <select id="inputDistrict" required>
+                    <option value="">Select District</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="inputMobile">Mobile</label>
+                <div class="input-with-icon">
+                  <svg class="field-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor"
+                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path
+                      d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+                  </svg>
+                  <input id="inputMobile" type="text" placeholder="e.g. 9876543210" required />
+                </div>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="inputName">Person Name</label>
+              <div class="input-with-icon">
+                <svg class="field-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor"
+                  stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                  <circle cx="12" cy="7" r="4" />
+                </svg>
+                <input id="inputName" type="text" placeholder="Full Name" required />
+              </div>
+            </div>
+
+            <div class="form-actions">
+              <button id="saveBtn" type="submit" class="btn btn-primary">Add Contact</button>
+              <button id="cancelEditBtn" type="button" class="btn btn-outline hidden">Cancel Edit</button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Excel / CSV Bulk Upload Panel -->
+        <div class="panel">
+          <div class="panel-header">
+            <div class="panel-title-wrap">
+              <h2>Excel / CSV Bulk Upload</h2>
+              <p class="panel-sub">Batch import or update rows via spreadsheet.</p>
+            </div>
+            <button id="downloadTemplateBtn" type="button" class="link-btn">Download Template (.xlsx)</button>
+          </div>
+
+          <p class="help-text">
+            Include columns <strong>Zone</strong>, <strong>Range</strong>, <strong>District</strong>,
+            <strong>Name</strong>, <strong>Mobile</strong>
+            (and optional <strong>ID</strong> for updating existing rows).
+          </p>
+
+          <!-- Interactive Drag & Drop Upload Zone -->
+          <div id="dropZone" class="drop-zone" tabindex="0" role="button" aria-label="Upload Excel or CSV file">
+            <input id="excelFileInput" type="file" accept=".xlsx,.xls,.csv" class="sr-only-input" />
+            <div class="drop-zone-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                <polyline points="17 8 12 3 7 8" />
+                <line x1="12" y1="3" x2="12" y2="15" />
+              </svg>
+            </div>
+            <p class="drop-zone-title"><span>Click to browse</span> or drag &amp; drop here</p>
+            <p class="drop-zone-hint">Supports .xlsx, .xls, and .csv files</p>
+
+            <div id="fileBadge" class="file-badge hidden">
+              <span id="uploadPreview" class="file-badge-text">No file selected.</span>
+              <button id="clearFileBtn" type="button" class="file-badge-clear" aria-label="Clear selected file"
+                title="Remove file">&times;</button>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="field">
+              <label for="bulkModeSelect">Upload Mode</label>
+              <select id="bulkModeSelect">
+                <option value="upsert">Append New / Update by ID</option>
+                <option value="replace">Replace All Existing Rows</option>
+              </select>
+            </div>
+            <div class="field upload-btn-wrap">
+              <label>&nbsp;</label>
+              <button id="bulkUploadBtn" type="button" class="btn btn-primary" disabled>Upload to Sheet</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Search, Filter & Data Table -->
+      <section id="sectionDirectory" class="panel table-panel nav-target">
+        <div class="table-toolbar">
+          <div class="toolbar-title">
+            <h2>Contacts Directory</h2>
+            <span id="tableCount" class="count-badge">0 records</span>
+          </div>
+          <button id="clearFiltersBtn" type="button" class="btn btn-pill">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <line x1="18" y1="6" x2="6" y2="18" />
+              <line x1="6" y1="6" x2="18" y2="18" />
+            </svg>
+            <span>Clear Filters</span>
+          </button>
+        </div>
+
+        <div class="directory-search">
+          <div class="input-with-icon">
+            <svg class="field-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor"
+              stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="8" />
+              <line x1="21" y1="21" x2="16.65" y2="16.65" />
+            </svg>
+            <input id="filterSearch" type="search" placeholder="Search Name, Mobile, or ID..."
+              aria-label="Search contacts" />
+          </div>
+        </div>
+
+        <div class="filters-grid">
+          <select id="filterZone" aria-label="Filter by Zone">
+            <option value="">All Zones</option>
+          </select>
+          <select id="filterRange" aria-label="Filter by Range">
+            <option value="">All Ranges</option>
+          </select>
+          <select id="filterDistrict" aria-label="Filter by District">
+            <option value="">All Districts</option>
+          </select>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Zone</th>
+                <th>Range</th>
+                <th>District</th>
+                <th>Name</th>
+                <th>Mobile</th>
+                <th class="col-actions">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="contactsTableBody">
+              <tr>
+                <td colspan="7" class="empty-cell">Loading contacts...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Toast Notification Stack -->
+  <div id="toastContainer" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Shared Config & Admin Logic -->
+  <script src="../config.js"></script>
+  <script src="./admin.js"></script>
+</body>
+
+</html>

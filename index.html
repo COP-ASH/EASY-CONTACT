@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Easy Contact — Launcher</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #f1f5f9;
+      color: #0f172a;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .card {
+      width: 100%;
+      max-width: 440px;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 28px;
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.06);
+    }
+    h1 { font-size: 1.4rem; margin-bottom: 6px; }
+    p { font-size: 0.9rem; color: #64748b; margin-bottom: 20px; }
+    .links { display: flex; flex-direction: column; gap: 12px; }
+    a {
+      display: block;
+      text-decoration: none;
+      padding: 14px 16px;
+      border-radius: 12px;
+      border: 1px solid #e2e8f0;
+      color: #0f172a;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+    a:hover {
+      border-color: #2563eb;
+      background: #eff6ff;
+    }
+    strong { display: block; font-size: 1rem; color: #2563eb; }
+    span { font-size: 0.82rem; color: #64748b; }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <h1>Easy Contact</h1>
+    <p>Choose which app you want to open:</p>
+    <div class="links">
+      <a href="./web-admin/index.html">
+        <strong>Web Admin Portal</strong>
+        <span>Manage contacts, bulk upload Excel/CSV, search &amp; filter</span>
+      </a>
+      <a href="./mobile-app/index.html">
+        <strong>Mobile App (PWA)</strong>
+        <span>Zone → Range → District directory, Tap to Dial &amp; Dial History</span>
+      </a>
+    </div>
+  </main>
+</body>
+</html>
